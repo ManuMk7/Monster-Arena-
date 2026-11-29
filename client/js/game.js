@@ -221,4 +221,14 @@ window.onload = function() {
     btnCura.addEventListener("click", function() {
         eseguiAzione("heal");
     });
+
+
+
+    // ==========================================
+    // NUOVA PARTITA
+    // ==========================================
+
+    btnRestart.addEventListener("click", function() {
+        window.location.href = "index.html";
+    });
 };
