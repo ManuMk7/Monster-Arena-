@@ -179,10 +179,20 @@ button[type="submit"]:hover {
     color: #ff6b4a;
 }
 
+#NomeGiocatore,
 #NomeMostro {
     grid-column: 1 / -1;
     font-weight: bold;
     font-size: 1.2em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+}
+
+#NomeGiocatore {
+    color: #ffffff;
+}
+
+#NomeMostro {
     color: #ff6b4a;
 }
 
