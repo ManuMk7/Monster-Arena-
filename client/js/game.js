@@ -231,4 +231,12 @@ window.onload = function() {
     btnRestart.addEventListener("click", function() {
         window.location.href = "index.html";
     });
+
+
+
+    // ==========================================
+    // INIZIALIZZAZIONE
+    // ==========================================
+
+    aggiornaRecord();
 };
