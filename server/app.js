@@ -1,3 +1,4 @@
+
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const path = require('path');
@@ -47,6 +48,7 @@ function createMonster(){
 function getGameState(game){
     return {
         name: game.name,
+        avatar: game.avatar,
         hp: game.hp,
         maxHp: game.maxHp,
         mana: game.mana,
@@ -64,6 +66,8 @@ function getGameState(game){
 
 app.post("/start", (req, res) => {
     const playerName = req.body.name.trim();
+    const playerAvatar = req.body.avatar;
+
     if(playerName == "")
         return res.status(400).json({ error: "Name of the player is not valid" });
 
@@ -71,6 +75,7 @@ app.post("/start", (req, res) => {
 
     const newGame = {
             name: playerName,
+            avatar: playerAvatar,
             hp: 100,
             maxHp: 100,
             mana: 60,

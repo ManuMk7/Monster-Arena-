@@ -1,3 +1,4 @@
+
 window.onload = function() {
 
     // Recupero degli elementi HTML
@@ -72,6 +73,7 @@ window.onload = function() {
         event.preventDefault();
 
         const nome = nomeGiocatore.value.trim();    // trim() elimina gli spazzi iniziali e finali restituendo una nuova stringa
+        const avatar = document.querySelector('input[name="avatar"]:checked').value;
 
         
         if (nome === "") {
@@ -91,7 +93,7 @@ window.onload = function() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({name: nome})
+                body: JSON.stringify({name: nome, avatar: avatar})
             })
             .then(response => {
 

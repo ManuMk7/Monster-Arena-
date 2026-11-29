@@ -1,3 +1,4 @@
+
 window.onload = function() {
 
 
@@ -35,6 +36,21 @@ window.onload = function() {
     // Messaggio ultima azione
     const messaggioAzione = document.getElementById("messaggio-azione");
 
+
+    // Emoji giocatori
+    const emojiGiocatori = {
+        drago: "🐉",
+        golem: "🗿",
+        spettro: "👻",
+        demone: "👹"
+    };
+
+    // Emoji mostri
+    const emojiMostri = {
+        Slime: "🟢",
+        Goblin: "👺",
+        Orc: "🧌"
+    };
 
 
     // ==========================================
@@ -76,7 +92,8 @@ window.onload = function() {
     function aggiornaInterfaccia(data) {
 
         // Informazioni giocatore
-        nomeGiocatore.textContent = data.name;
+        const emojiGiocatore = emojiGiocatori[data.avatar] || "👤";
+        nomeGiocatore.textContent = emojiGiocatore + " " + data.name;
         numMostri.textContent = data.kills;
 
         // HP e MP giocatore
@@ -92,7 +109,8 @@ window.onload = function() {
             data.mana + "/" + data.maxMana;
 
         // Informazioni mostro
-        nomeMostro.textContent = data.monster.name;
+        const emojiMostro = emojiMostri[data.monster.name] || "👾";
+        nomeMostro.textContent = emojiMostro + " " + data.monster.name;
 
         hpMostro.max = data.monster.maxHp;
         hpMostro.value = data.monster.hp;
