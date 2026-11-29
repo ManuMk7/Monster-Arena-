@@ -159,4 +159,66 @@ window.onload = function() {
     .catch(error => {
         console.error("Errore nel recupero della partita:", error);
     });
+
+
+
+    // ==========================================
+    // GESTIONE DELLE AZIONI
+    // ==========================================
+
+    function eseguiAzione(azione) {
+
+        // Disabilito temporaneamente i pulsanti
+        btnAttacco.disabled = true;
+        btnMagia.disabled = true;
+        btnCura.disabled = true;
+
+        fetch("/" + azione, {
+            method: "POST"
+        })
+        .then(response => {
+
+            if (!response.ok) {
+                return response.json().then(data => {
+                    throw new Error(data.error || "Errore HTTP: " + response.status);
+                });
+            }
+
+            return response.json();
+        })
+        .then(data => {
+
+            // Aggiorno la schermata con il nuovo stato
+            aggiornaInterfaccia(data);
+
+        })
+        .catch(error => {
+
+            console.error("Errore durante l'azione:", error);
+            messaggioAzione.textContent = error.message;
+
+            // Riabilito i pulsanti in caso di errore
+            btnAttacco.disabled = false;
+            btnMagia.disabled = false;
+            btnCura.disabled = false;
+        });
+    }
+
+
+
+    // ==========================================
+    // EVENTI DEI PULSANTI
+    // ==========================================
+
+    btnAttacco.addEventListener("click", function() {
+        eseguiAzione("attack");
+    });
+
+    btnMagia.addEventListener("click", function() {
+        eseguiAzione("magic");
+    });
+
+    btnCura.addEventListener("click", function() {
+        eseguiAzione("heal");
+    });
 };
