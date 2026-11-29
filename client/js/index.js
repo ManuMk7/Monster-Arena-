@@ -38,40 +38,33 @@ window.onload = function() {
         });
 
     
-    // Controllo se esiste una partita in corso lasciata in sospeso
+    // Controllo se esiste una partita in corso
     fetch("/state")
-        .then(response => {
-            
-            // Controllo la risposta
-            if (response.status === 200) {
-                // Riposta ok: esiste una partita avviata quindi reindirizzo su game.html
-                window.location.href = "game.html";
+    .then(response => {
 
-            }
-            else if (response.status === 404) {
+        if (response.status === 404) {
+            // Nessuna partita attiva
+            return null;
+        }
 
-                // Nessuna partita attiva: rimango in index.html
+        if (!response.ok) {
+            throw new Error("Errore HTTP: " + response.status);
+        }
 
-            }
-            else {
+        return response.json();
+    })
+    .then(data => {
 
-                throw new Error("Errore HTTP: " + response.status);
+        if (data !== null && data.status === "playing") {
+            window.location.href = "game.html";
+        }
 
-            }
-        })
-        .then(data => {
+    })
+    .catch(error => {
+        console.error("Errore nel recupero della partita:", error);
+    });
 
-            if (data.status === "playing") {
-                window.location.href = "game.html";
-            }
-
-        })
-        .catch(error => {
-
-            console.error(error);
-
-        });
-
+    
 
     // Recupero i valori inseriti dall'utente
     submit.addEventListener("click", function(event) {
