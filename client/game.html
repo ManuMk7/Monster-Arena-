@@ -1,3 +1,4 @@
+
 <!doctype html>
 
 <!--game.html
@@ -42,9 +43,23 @@ Quando il giocatore muore, mostra il punteggio finale e permette di iniziare una
     </div>
 
     <div id="azioni">
-      <button id="attacco">Attacco</button>
-      <button id="magia">Magia</button>
-      <button id="cura">Cura</button>
+      <div class="azione">
+        <button id="attacco">Attacco</button>
+        <span class="descrizione-azione">10–18 danni</span>
+        <span class="costo-mana recupero">+5 MP</span>
+      </div>
+
+      <div class="azione">
+        <button id="magia">Magia</button>
+        <span class="descrizione-azione">25–35 danni</span>
+        <span class="costo-mana">−15 MP</span>
+      </div>
+
+      <div class="azione">
+        <button id="cura">Cura</button>
+        <span class="descrizione-azione">+15–25 HP</span>
+        <span class="costo-mana">−20 MP</span>
+      </div>
     </div>
 
     <div id="game-over" hidden>
