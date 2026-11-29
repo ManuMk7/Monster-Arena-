@@ -144,8 +144,8 @@ button[type="submit"]:hover {
 }
 
 #NomeGiocatore,
-#mostri-sconfitti,
-#record {
+#num-mostri,
+#record-globale {
     font-weight: bold;
     color: white;
 }
@@ -179,6 +179,13 @@ button[type="submit"]:hover {
     color: #ff6b4a;
 }
 
+#NomeMostro {
+    grid-column: 1 / -1;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #ff6b4a;
+}
+
 label[for="hp-giocatore"],
 label[for="hp-mostro"] {
     font-weight:bold;
@@ -192,7 +199,7 @@ label[for="mp-giocatore"] {
     font-size: 0.9em;
 }
 
-#testoHp,
+#testoHpGiocatore,
 #testoMp,
 #testoHpMostro {
     text-align: right;
