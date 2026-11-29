@@ -36,6 +36,7 @@ window.onload = function() {
     const messaggioAzione = document.getElementById("messaggio-azione");
 
 
+
     // ==========================================
     // RECUPERO DEL RECORD GLOBALE
     // ==========================================
@@ -68,6 +69,7 @@ window.onload = function() {
     }
 
 
+
     // ==========================================
     // AGGIORNAMENTO DELL'INTERFACCIA
     // ==========================================
@@ -84,8 +86,7 @@ window.onload = function() {
         mpGiocatore.max = data.maxMana;
         mpGiocatore.value = data.mana;
 
-        testoHpGiocatore.textContent =
-            data.hp + "/" + data.maxHp;
+        testoHpGiocatore.textContent = data.hp + "/" + data.maxHp;
 
         testoMp.textContent =
             data.mana + "/" + data.maxMana;
@@ -96,8 +97,7 @@ window.onload = function() {
         hpMostro.max = data.monster.maxHp;
         hpMostro.value = data.monster.hp;
 
-        testoHpMostro.textContent =
-            data.monster.hp + "/" + data.monster.maxHp;
+        testoHpMostro.textContent = data.monster.hp + "/" + data.monster.maxHp;
 
         // Messaggio ultima azione
         messaggioAzione.textContent = data.message;
@@ -128,4 +128,35 @@ window.onload = function() {
             btnCura.disabled = data.mana < 20;
         }
     }
+
+
+
+    // ==========================================
+    // RECUPERO DELLO STATO DELLA PARTITA
+    // ==========================================
+
+    fetch("/state")
+    .then(response => {
+
+        // Se non esiste una partita attiva errore + torno a index.html
+        if (response.status === 404) {
+            window.location.href = "index.html";
+            throw new Error("Nessuna partita attiva");
+        }
+
+        if (!response.ok) {
+            throw new Error("Errore HTTP: " + response.status);
+        }
+
+        return response.json();
+    })
+    .then(data => {
+
+        // Aggiorno la schermata con i dati ricevuti
+        aggiornaInterfaccia(data);
+
+    })
+    .catch(error => {
+        console.error("Errore nel recupero della partita:", error);
+    });
 };
